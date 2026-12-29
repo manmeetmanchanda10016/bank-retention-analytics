@@ -1,15 +1,20 @@
  <div align="center">
 
 # 🏦 Bank Retention Analytics
+
 ### Predictive Customer Churn Analysis & Intelligent Retention Strategy
 
 **An End-to-End Machine Learning Project for Understanding Customer Behavior, Predicting Churn, and Driving Data-Driven Retention Decisions.**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-Model-2E3A8C?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Launch_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/)
+
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
+[![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-Model-2E3A8C?style=for-the-badge)](https://xgboost.ai/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
+
+**[🌐 View Live Application](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/) | [📂 GitHub Repository](https://github.com/manmeetmanchanda10016/bank-retention-analytics)**
 
 </div>
 
@@ -23,14 +28,24 @@ Customer churn is one of the major challenges faced by banking institutions. Acq
 
 Instead of simply predicting churn, the project translates machine learning predictions into actionable retention strategies through an interactive Streamlit dashboard.
 
-**The primary objective is to move from reactive customer retention to proactive, data-driven decision-making.**
+The primary objective is to move from reactive customer retention to proactive, data-driven decision-making.
+
+### 🌐 Live Application
+
+Experience the deployed application:
+
+**[🚀 Launch Bank Retention Analytics](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/)**
+
+Explore customer engagement analytics, product utilization patterns, at-risk customer identification, and interactive churn predictions.
+
+---
 
 ## 📊 Key Project Highlights
 
 | Metric | Result |
 |---|---:|
 | Customer Records | 10,000 |
-| Dataset Features | 14 |
+| Original Dataset Features | 14 |
 | Missing Values | 0 |
 | Duplicate Records | 0 |
 | Best Performing Model | Tuned XGBoost |
@@ -38,6 +53,8 @@ Instead of simply predicting churn, the project translates machine learning pred
 | Churn Recall | **76.66%** |
 | Validation Strategy | Stratified 5-Fold CV |
 | Train-Test Split | 80:20 |
+
+---
 
 ## 🎯 Problem Statement
 
@@ -108,8 +125,7 @@ The project uses a dataset containing **10,000 European banking customer records
 
 ### Data Preparation
 
-- Checked and handled missing values.
-- Removed duplicate records.
+- Checked missing values and duplicate records.
 - Performed data validation and consistency checks.
 - Analyzed customer distributions and behavioral patterns.
 - Prepared numerical and categorical features for machine learning.
@@ -199,17 +215,12 @@ Multiple classification algorithms were evaluated to identify the most suitable 
 
 ### Final Model: Tuned XGBoost
 
-<details>
-<summary><b>Model Performance</b></summary>
-
 | Evaluation Metric | Result |
 |---|---:|
 | Test ROC-AUC | **0.8716** |
 | Churn Recall | **76.66%** |
 
-</details>
-
-**Why XGBoost?**
+### Why XGBoost?
 
 - Captures complex non-linear relationships.
 - Handles interactions between customer features.
@@ -221,9 +232,9 @@ Multiple classification algorithms were evaluated to identify the most suitable 
 
 In customer retention, failing to identify a customer who is about to leave can mean losing an opportunity to intervene.
 
-Therefore, churn recall is an important evaluation metric because it measures how many actual churners the model successfully identifies.
+Churn recall measures how many actual churners the model successfully identifies.
 
-ROC-AUC is also used to evaluate how effectively the model distinguishes between churn and non-churn customers across classification thresholds.
+ROC-AUC evaluates how effectively the model distinguishes between churn and non-churn customers across classification thresholds.
 
 ---
 
@@ -254,38 +265,32 @@ Rather than treating every customer equally, predictions can support differentia
 
 ## 🖥️ Interactive Streamlit Dashboard
 
-The project includes an interactive dashboard that makes the machine learning pipeline accessible through a user-friendly interface.
+The machine learning pipeline is deployed as an interactive web application using Streamlit.
+
+### 🚀 Live Demo
+
+**[Click Here to Explore Bank Retention Analytics](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/)**
 
 ### Dashboard Modules
 
-**1. Executive Overview**
-- Customer-level business insights.
-- Churn distribution and important KPIs.
-- Overall customer retention patterns.
+| Module | Functionality |
+|---|---|
+| Executive Overview | Customer analytics and important retention KPIs |
+| Product Utilization | Analysis of product usage and customer churn patterns |
+| At-Risk Customer Detection | Identification and segmentation of potentially high-risk customers |
+| Live Churn Prediction | Customer-level churn prediction using the trained model |
 
-**2. Product Utilization Analysis**
-- Customer distribution by product count.
-- Product utilization patterns.
-- Relationship between product depth and churn.
+### Application Preview
 
-**3. At-Risk Customer Detection**
-- Identification of potentially high-risk customers.
-- Customer segmentation.
-- Support for prioritizing retention efforts.
+<!-- Add actual dashboard screenshots here -->
 
-**4. Live Churn Prediction**
-- Enter customer attributes.
-- Generate model-based churn predictions.
-- View predicted churn risk.
-
-### Dashboard Preview
-
-<!-- Add your dashboard screenshots here -->
 <!-- Example:
 ![Dashboard Overview](assets/dashboard_overview.png)
+![Product Utilization](assets/product_utilization.png)
+![Churn Prediction](assets/churn_prediction.png)
 -->
 
-*Dashboard screenshots can be added here to showcase the application's interface and functionality.*
+*Screenshots of the deployed application can be added here.*
 
 ---
 
@@ -329,11 +334,13 @@ python -m venv venv
 Activate it:
 
 **Windows**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **Mac/Linux**
+
 ```bash
 source venv/bin/activate
 ```
@@ -351,6 +358,14 @@ streamlit run app.py
 ```
 
 The dashboard will open in your default browser.
+
+### 🌐 Access the Deployed Application
+
+The application is publicly hosted on Streamlit Community Cloud.
+
+**Live URL:** [https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/)
+
+No local installation is required to explore the deployed dashboard.
 
 ---
 
@@ -373,6 +388,8 @@ bank-retention-analytics/
 │
 └── README.md
 ```
+
+*Update this structure if your actual repository contains additional notebooks, model artifacts, or folders.*
 
 ---
 
@@ -419,10 +436,12 @@ Through this project, I explored and implemented:
 
 <div align="center">
 
-### Built with Python, Machine Learning & Data Analytics
+### Turning Customer Data into Actionable Retention Insights.
 
-**Turning Customer Data into Actionable Retention Insights.**
+**Built with Python, Machine Learning & Data Analytics.**
 
-[GitHub Repository](https://github.com/manmeetmanchanda10016/bank-retention-analytics)
+🚀 **[Explore the Live Application](https://bank-retention-analytics-gzb5iewla5kszmfappqpl36.streamlit.app/)**
+
+**[GitHub Repository](https://github.com/manmeetmanchanda10016/bank-retention-analytics)**
 
 </div>
