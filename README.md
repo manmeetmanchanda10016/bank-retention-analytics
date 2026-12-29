@@ -1,73 +1,428 @@
-<div align="center">
+ <div align="center">
 
-# 🏦 Customer Engagement & Product Utilization Analytics
+# 🏦 Bank Retention Analytics
+### Predictive Customer Churn Analysis & Intelligent Retention Strategy
 
-**End-to-End Behavioral Churn Analytics, Tuned ML Pipeline & Retention Strategy Dashboard**
+**An End-to-End Machine Learning Project for Understanding Customer Behavior, Predicting Churn, and Driving Data-Driven Retention Decisions.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![XGBoost](https://img.shields.io/badge/XGBoost-ROC--AUC%200.8716-2E3A8C?style=for-the-badge)](https://xgboost.readthedocs.io/)
-[![scikit-learn](https://img.shields.io/badge/scikit--learn-Pipeline-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![Plotly](https://img.shields.io/badge/Plotly-Interactive%20Charts-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com/)
-
-*An end-to-end data science & machine learning project evaluating bank customer retention across 10,000 European banking customers through the lens of engagement depth, product mix, and relationship strength.*
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-Model-2E3A8C?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)
 
 </div>
 
 ---
 
-## 📑 Table of Contents
-- [Executive Summary](#-executive-summary)
-- [Problem Statement & Objectives](#-problem-statement--objectives)
-- [End-to-End Workflow Flowchart](#-end-to-end-workflow-flowchart)
-- [Dataset Snapshot & Data Quality](#-dataset-snapshot--data-quality)
-- [Key Findings & Behavioral KPIs](#-key-findings--behavioral-kpis)
-- [Feature Engineering & RSI Formula](#-feature-engineering--rsi-formula)
-- [Machine Learning Benchmark](#-machine-learning-benchmark)
-- [Risk Tier & Action Framework](#-risk-tier--action-framework)
-- [Streamlit Dashboard Modules](#-streamlit-dashboard-modules)
-- [Run Locally & Deploy](#-run-locally--deploy)
-- [Project Structure](#-project-structure)
-- [Strategic Recommendations](#-strategic-recommendations)
-- [Limitations & Future Work](#-limitations--future-work)
+## 📌 Project Overview
+
+Customer churn is one of the major challenges faced by banking institutions. Acquiring new customers is expensive, making customer retention an important part of long-term business growth.
+
+**Bank Retention Analytics** is an end-to-end Machine Learning project that analyzes customer demographics, financial behavior, engagement patterns, and product utilization to identify customers who are likely to leave a bank.
+
+Instead of simply predicting churn, the project translates machine learning predictions into actionable retention strategies through an interactive Streamlit dashboard.
+
+**The primary objective is to move from reactive customer retention to proactive, data-driven decision-making.**
+
+## 📊 Key Project Highlights
+
+| Metric | Result |
+|---|---:|
+| Customer Records | 10,000 |
+| Dataset Features | 14 |
+| Missing Values | 0 |
+| Duplicate Records | 0 |
+| Best Performing Model | Tuned XGBoost |
+| Test ROC-AUC | **0.8716** |
+| Churn Recall | **76.66%** |
+| Validation Strategy | Stratified 5-Fold CV |
+| Train-Test Split | 80:20 |
+
+## 🎯 Problem Statement
+
+Banks often possess extensive customer data but struggle to identify the behavioral patterns that indicate potential customer attrition.
+
+This project addresses four important questions:
+
+1. Which customer behaviors are most strongly associated with churn?
+2. Does customer engagement influence retention?
+3. How does the number of banking products relate to customer loyalty?
+4. Can machine learning identify high-risk customers before they leave?
+
+### Project Objectives
+
+- Perform exploratory data analysis to understand customer behavior.
+- Identify important customer engagement and financial indicators.
+- Engineer meaningful features to improve predictive performance.
+- Benchmark multiple machine learning algorithms.
+- Optimize the best-performing model using hyperparameter tuning.
+- Develop a risk-based retention framework.
+- Deploy an interactive dashboard for customer-level churn prediction.
 
 ---
 
-## 📝 Executive Summary
-
-Traditional retention strategies often rely on demographics or account balance alone—yet customers with high balances still churn silently when engagement fades. Using **10,000 European banking records**, this project proves that **activity status** and **optimal product depth** are far stronger indicators of loyalty than balance alone:
-
-- **Inactive customers** churn at **26.85%** vs. **14.27%** for active members (**1.88x** higher risk).
-- **Nearly half (49.88%)** of top-quartile balance customers are inactive, making **Inactive High-Balance** customers the single highest-risk segment (**30.47%** churn).
-- **2 products** is the clear retention sweet spot (**7.58%** churn), whereas **3 products (82.71%)** and **4 products (100.00%)** spike sharply.
-- A hyperparameter-tuned **XGBoost** pipeline achieves **0.8716 Test ROC-AUC** and **76.66% churn Recall**, powering an interactive **Streamlit** dashboard for live risk scoring and targeted retention outreach.
-
----
-
-## 🎯 Problem Statement & Objectives
-
-Despite holding rich engagement and product-usage data, banks frequently lack:
-1. Quantitative clarity on **which behaviors** actually drive retention.
-2. Evidence on whether **product depth** reduces churn across all tiers.
-3. Proof of whether **high balances alone** guarantee loyalty.
-
-**Core Objectives:**
-- Evaluate the relationship between customer engagement (`IsActiveMember`) and churn (`Exited`).
-- Measure retention impact across product count (`NumOfProducts`) and credit card ownership (`HasCrCard`).
-- Identify **disengaged yet high-value customers** before silent churn occurs.
-- Operationalize insights in a live **Streamlit** web application backed by a tuned ML classifier.
-
----
-
-## 🔄 End-to-End Workflow Flowchart
+## 🔄 End-to-End Machine Learning Workflow
 
 ```mermaid
 flowchart TD
-    A["📥 Data Ingestion<br/>European_Bank.csv (10,000 × 14)"] --> B["✅ Validation & Cleaning<br/>0 Nulls · 0 Duplicates · Drop Year=2025"]
-    B --> C["📊 EDA & Behavioral Profiling<br/>Activity, Product Count, Balance, Geography"]
-    C --> D["⚙️ Feature Engineering & KPIs<br/>IsZeroBalance · BalanceToSalaryRatio<br/>TenureToAgeRatio · RelationshipStrengthIndex"]
-    D --> E["🔀 Stratified Train/Test Split<br/>80% Train (8,000) / 20% Test (2,000)"]
-    E --> F["🧪 5-Fold Stratified CV & Tuning<br/>LogReg · KNN · SVM · AdaBoost<br/>Gradient Boosting · Random Forest · XGBoost"]
-    F --> G["🏆 Model Selection<br/>Tuned XGBoost (Test ROC-AUC: 0.8716 | Recall: 76.66%)"]
-    G --> H["💾 Export Artifacts<br/>best_churn_model.pkl · european_bank_enriched.csv"]
-    H --> I["🖥️ Streamlit Retention Dashboard<br/>Overview · Product Utilization · At-Risk Detector · Live Predictor"]
+    A["Raw Customer Dataset"] --> B["Data Cleaning & Validation"]
+    B --> C["Exploratory Data Analysis"]
+    C --> D["Feature Engineering"]
+    D --> E["Train-Test Split"]
+    E --> F["Model Benchmarking"]
+    F --> G["Cross Validation & Hyperparameter Tuning"]
+    G --> H["Final XGBoost Model"]
+    H --> I["Model Evaluation"]
+    I --> J["Model Serialization"]
+    J --> K["Streamlit Dashboard"]
+    K --> L["Customer Risk Scoring"]
+    L --> M["Targeted Retention Actions"]
+
+    style H fill:#2563eb,color:#fff
+    style K fill:#15803d,color:#fff
+    style M fill:#7c3aed,color:#fff
+```
+
+---
+
+## 📂 Dataset & Data Preparation
+
+The project uses a dataset containing **10,000 European banking customer records** with 14 original attributes.
+
+### Important Features
+
+| Feature | Description |
+|---|---|
+| CreditScore | Customer credit score |
+| Geography | Customer geographical location |
+| Gender | Customer gender |
+| Age | Customer age |
+| Tenure | Years of association with the bank |
+| Balance | Customer account balance |
+| NumOfProducts | Number of banking products |
+| HasCrCard | Credit card ownership |
+| IsActiveMember | Customer activity status |
+| EstimatedSalary | Estimated customer salary |
+| Exited | Target variable indicating churn |
+
+### Data Preparation
+
+- Checked and handled missing values.
+- Removed duplicate records.
+- Performed data validation and consistency checks.
+- Analyzed customer distributions and behavioral patterns.
+- Prepared numerical and categorical features for machine learning.
+- Used stratified sampling to preserve target-class proportions.
+
+---
+
+## 🔍 Exploratory Data Analysis & Key Findings
+
+The exploratory analysis revealed several important behavioral patterns.
+
+### 1. Customer Activity & Churn
+
+| Customer Segment | Churn Rate |
+|---|---:|
+| Active Members | 14.27% |
+| Inactive Members | 26.85% |
+
+Inactive customers demonstrate approximately **1.88× higher churn** than active customers.
+
+**Insight:** Customer engagement is an important indicator of retention risk.
+
+### 2. Balance & Customer Engagement
+
+- 49.88% of customers in the top balance quartile are inactive.
+- Inactive high-balance customers exhibit a churn rate of 30.47%.
+
+**Insight:** A high account balance does not necessarily indicate strong customer loyalty.
+
+### 3. Product Utilization
+
+| Number of Products | Observed Churn Rate |
+|---|---:|
+| 2 Products | 7.58% |
+| 3 Products | 82.71% |
+| 4 Products | 100.00% |
+
+**Insight:** Product count has a non-linear relationship with churn. The observed results highlight the importance of examining product utilization rather than assuming that more products always mean stronger loyalty.
+
+*Note: Segment-level churn rates are descriptive observations, not proof of causation.*
+
+---
+
+## ⚙️ Feature Engineering
+
+Feature engineering was used to capture customer behavior and financial relationships beyond the original dataset attributes.
+
+### Engineered Features
+
+| Feature | Purpose |
+|---|---|
+| IsZeroBalance | Identifies customers with zero account balance |
+| BalanceToSalaryRatio | Captures the relationship between balance and salary |
+| TenureToAgeRatio | Represents customer tenure relative to age |
+| Relationship Strength Index (RSI) | Provides an additional behavioral relationship-strength indicator |
+
+### Relationship Strength Index (RSI)
+
+The RSI was introduced as an engineered indicator to represent customer relationship strength using behavioral information.
+
+The objective was to move beyond individual demographic and financial attributes and capture a broader view of customer engagement.
+
+---
+
+## 🤖 Machine Learning & Model Benchmarking
+
+Multiple classification algorithms were evaluated to identify the most suitable model for customer churn prediction.
+
+### Models Evaluated
+
+- Logistic Regression
+- K-Nearest Neighbors (KNN)
+- Support Vector Machine (SVM)
+- AdaBoost
+- Gradient Boosting
+- Random Forest
+- XGBoost
+
+### Model Development Process
+
+1. Stratified 80:20 train-test split.
+2. Model training and benchmarking.
+3. Stratified 5-fold cross-validation.
+4. Hyperparameter optimization.
+5. Final model selection.
+6. Evaluation on the held-out test dataset.
+
+### Final Model: Tuned XGBoost
+
+<details>
+<summary><b>Model Performance</b></summary>
+
+| Evaluation Metric | Result |
+|---|---:|
+| Test ROC-AUC | **0.8716** |
+| Churn Recall | **76.66%** |
+
+</details>
+
+**Why XGBoost?**
+
+- Captures complex non-linear relationships.
+- Handles interactions between customer features.
+- Provides a powerful gradient-boosting framework.
+- Supports feature importance analysis.
+- Offers flexible hyperparameter optimization.
+
+### Why Recall Matters
+
+In customer retention, failing to identify a customer who is about to leave can mean losing an opportunity to intervene.
+
+Therefore, churn recall is an important evaluation metric because it measures how many actual churners the model successfully identifies.
+
+ROC-AUC is also used to evaluate how effectively the model distinguishes between churn and non-churn customers across classification thresholds.
+
+---
+
+## 🚦 Risk Tier & Action Framework
+
+The project extends churn prediction into a practical customer retention framework.
+
+Rather than treating every customer equally, predictions can support differentiated retention strategies.
+
+| Risk Category | Business Interpretation | Recommended Action |
+|---|---|---|
+| Low Risk | Stronger retention signals | Maintain engagement |
+| Medium Risk | Potential disengagement | Personalized communication |
+| High Risk | Elevated churn probability | Targeted retention campaigns |
+| Critical Risk | Priority intervention candidate | Proactive relationship management |
+
+### Business Applications
+
+- Prioritize customers requiring attention.
+- Identify inactive high-balance customers.
+- Support personalized retention campaigns.
+- Allocate customer relationship management resources.
+- Enable proactive rather than reactive retention strategies.
+
+*Risk categories and actions are decision-support recommendations, not guaranteed predictions of customer behavior.*
+
+---
+
+## 🖥️ Interactive Streamlit Dashboard
+
+The project includes an interactive dashboard that makes the machine learning pipeline accessible through a user-friendly interface.
+
+### Dashboard Modules
+
+**1. Executive Overview**
+- Customer-level business insights.
+- Churn distribution and important KPIs.
+- Overall customer retention patterns.
+
+**2. Product Utilization Analysis**
+- Customer distribution by product count.
+- Product utilization patterns.
+- Relationship between product depth and churn.
+
+**3. At-Risk Customer Detection**
+- Identification of potentially high-risk customers.
+- Customer segmentation.
+- Support for prioritizing retention efforts.
+
+**4. Live Churn Prediction**
+- Enter customer attributes.
+- Generate model-based churn predictions.
+- View predicted churn risk.
+
+### Dashboard Preview
+
+<!-- Add your dashboard screenshots here -->
+<!-- Example:
+![Dashboard Overview](assets/dashboard_overview.png)
+-->
+
+*Dashboard screenshots can be added here to showcase the application's interface and functionality.*
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
+| Machine Learning | Scikit-learn, XGBoost |
+| Model Optimization | Cross-validation, Hyperparameter Tuning |
+| Deployment | Streamlit |
+| Model Serialization | Pickle |
+| Development | Jupyter Notebook, VS Code |
+
+---
+
+## 🚀 Installation & Execution
+
+Follow these steps to run the project locally.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/manmeetmanchanda10016/bank-retention-analytics.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd bank-retention-analytics
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Mac/Linux**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Run the Streamlit Application
+
+```bash
+streamlit run app.py
+```
+
+The dashboard will open in your default browser.
+
+---
+
+## 📁 Project Structure
+
+```text
+bank-retention-analytics/
+│
+├── .streamlit/
+│
+├── app.py
+│
+├── best_churn_model.pkl
+│
+├── european_bank_enriched.csv
+│
+├── requirements.txt
+│
+├── .gitignore
+│
+└── README.md
+```
+
+---
+
+## 💡 Business Recommendations
+
+Based on the exploratory analysis and model-driven predictions:
+
+1. **Improve Customer Engagement:** Prioritize inactive customers through personalized communication and engagement initiatives.
+2. **Monitor High-Value Customers:** Do not rely solely on account balance when assessing customer loyalty.
+3. **Analyze Product Utilization:** Understand why certain product-count segments exhibit elevated churn.
+4. **Prioritize Retention Efforts:** Use predicted churn risk to identify customers who may benefit from intervention.
+5. **Adopt Data-Driven Decisions:** Integrate predictive analytics into customer relationship management workflows.
+
+---
+
+## ⚠️ Limitations & Future Improvements
+
+Although the project establishes an end-to-end churn prediction workflow, several improvements can extend its capabilities.
+
+- Incorporate more recent and longitudinal customer transaction data.
+- Explore explainable AI techniques such as SHAP for individual-level predictions.
+- Improve model calibration and evaluate different classification thresholds.
+- Introduce cost-sensitive learning to account for the financial impact of churn.
+- Develop automated retention campaign recommendations.
+- Monitor model performance and data drift over time.
+- Integrate real-time customer activity data for dynamic risk assessment.
+
+---
+
+## 🎓 Key Learnings
+
+Through this project, I explored and implemented:
+
+- End-to-end machine learning pipeline development.
+- Exploratory data analysis and behavioral segmentation.
+- Feature engineering and feature selection.
+- Classification model benchmarking.
+- Stratified cross-validation and hyperparameter tuning.
+- Evaluation of imbalanced classification problems.
+- Model serialization and deployment.
+- Translating machine learning predictions into business-oriented decisions.
+
+---
+
+<div align="center">
+
+### Built with Python, Machine Learning & Data Analytics
+
+**Turning Customer Data into Actionable Retention Insights.**
+
+[GitHub Repository](https://github.com/manmeetmanchanda10016/bank-retention-analytics)
+
+</div>
